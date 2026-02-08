@@ -1,0 +1,45 @@
+// VARIABLES
+
+$inline-margin: 12%;
+
+// COLORS
+
+$light_bg: #f2f2f2;
+$overlay_bg: #dfc9c9;
+$white: #fff;
+$black: #000;
+$primary: #fdd691;
+
+
+// FONT SIZES
+
+$fs1000: 3.5rem;
+$fs900: 2.625rem;
+$fs800: 2.25rem;
+$fs600: 1.5rem;
+$fs400: 1.125rem;
+$fs300: 1rem;
+$fs200: 0.875rem;
+
+// MIXINS
+
+@mixin phone {
+  @media (max-width: 599px) {
+    @content;
+  }
+}
+@mixin tablet {
+  @media (min-width: 600px) {
+    @content;
+  }
+}
+@mixin desktop {
+  @media (min-width: 1200px) {
+    @content;
+  }
+}
+@mixin desktop-large {
+  @media (min-width: 1800px) {
+    @content;
+  }
+}

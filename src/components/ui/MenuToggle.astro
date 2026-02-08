@@ -1,0 +1,62 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<button 
+  id="menu-toggle" 
+  class:list={["menu-btn", className]} 
+  aria-label="Otwórz menu"
+  aria-expanded="false"
+>
+  <div class="menu-btn__wrapper">
+    <span class="menu-btn__text menu-btn__text--open">MENU</span>
+    <span class="menu-btn__text menu-btn__text--close">ZAMKNIJ</span>
+  </div>
+</button>
+
+<style lang="scss">
+  .menu-btn {
+    cursor: pointer;
+    text-transform: uppercase;
+    overflow: hidden;
+    position: relative;
+    font-weight: 500;
+    font-size: 1.1rem;
+    z-index: 50;
+
+    @include tablet {
+      display: none;
+    }
+
+    &__wrapper {
+      position: relative;
+      height: 1.2em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    &__text {
+      display: block;
+      height: 100%;
+      line-height: 1.2em;
+      user-select: none;
+    }
+
+    &.is-active {
+      .menu-btn__wrapper {
+        transform: translateY(-100%);
+      }
+    }
+    
+    @media (hover: hover) {
+        &:hover:not(.is-active) .menu-btn__wrapper {
+            transform: translateY(-10%);
+        }
+    }
+  }
+</style>
